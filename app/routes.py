@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify, render_template, request
 
-from ai_service import AIServiceError, ai_service
-from database import lead_ekle, tum_leadler
+from .services.ai_service import AIServiceError, ai_service
+from .database import lead_ekle, tum_leadler
 
 
 pages_bp = Blueprint("pages", __name__)

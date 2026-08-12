@@ -2,8 +2,8 @@ from flask import Flask, jsonify
 from flask_cors import CORS
 
 from config import Config
-from database import init_db
-from routes import pages_bp, api_bp
+from .database import init_db
+from .routes import pages_bp, api_bp
 
 
 def create_app():
