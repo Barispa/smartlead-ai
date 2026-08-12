@@ -1,167 +1,284 @@
 <!DOCTYPE html>
+
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vegavest Capital | SmartLead AI</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+```
+<style>
+    * {
+        box-sizing: border-box;
+    }
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background: #0b1220;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Arial, sans-serif;
+        background: #0b1220;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+    }
 
-        .chat-container {
-            width: 100%;
-            max-width: 700px;
-            height: 80vh;
-            min-height: 550px;
-            background: #111827;
-            border: 1px solid #263244;
-            border-radius: 18px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-        }
+    .chat-container {
+        width: 100%;
+        max-width: 700px;
+        min-height: 80vh;
+        background: #111827;
+        border: 1px solid #263244;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
 
-        .header {
-            padding: 22px;
-            background: #151f32;
-            border-bottom: 1px solid #263244;
-        }
+    .header {
+        padding: 22px;
+        background: #151f32;
+        border-bottom: 1px solid #263244;
+    }
 
-        .header h1 {
-            margin: 0 0 6px;
-            font-size: 22px;
-        }
+    .header h1 {
+        margin: 0 0 6px;
+        font-size: 22px;
+    }
 
-        .header p {
-            margin: 0;
-            color: #9ca3af;
-            font-size: 14px;
-        }
+    .header p {
+        margin: 0;
+        color: #9ca3af;
+        font-size: 14px;
+    }
 
-        .messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+    .messages {
+        flex: 1;
+        min-height: 300px;
+        overflow-y: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
 
-        .message {
-            max-width: 80%;
-            padding: 12px 15px;
-            border-radius: 14px;
-            line-height: 1.5;
-            white-space: pre-wrap;
-        }
+    .message {
+        max-width: 80%;
+        padding: 12px 15px;
+        border-radius: 14px;
+        line-height: 1.5;
+        white-space: pre-wrap;
+    }
 
-        .assistant {
-            align-self: flex-start;
-            background: #1f2937;
-            color: #e5e7eb;
-        }
+    .assistant {
+        align-self: flex-start;
+        background: #1f2937;
+        color: #e5e7eb;
+    }
 
-        .user {
-            align-self: flex-end;
-            background: #2563eb;
-            color: white;
-        }
+    .user {
+        align-self: flex-end;
+        background: #2563eb;
+        color: white;
+    }
 
-        .input-area {
-            display: flex;
-            gap: 10px;
-            padding: 15px;
-            border-top: 1px solid #263244;
-            background: #151f32;
-        }
+    .input-area {
+        display: flex;
+        gap: 10px;
+        padding: 15px;
+        border-top: 1px solid #263244;
+        background: #151f32;
+    }
 
-        .input-area input {
-            flex: 1;
-            border: 1px solid #374151;
-            border-radius: 10px;
-            padding: 13px;
-            background: #0f172a;
-            color: white;
-            outline: none;
-        }
+    .input-area input {
+        flex: 1;
+        border: 1px solid #374151;
+        border-radius: 10px;
+        padding: 13px;
+        background: #0f172a;
+        color: white;
+        outline: none;
+    }
 
-        .input-area input:focus {
-            border-color: #2563eb;
-        }
+    .input-area input:focus {
+        border-color: #2563eb;
+    }
 
-        .input-area button {
-            border: none;
-            border-radius: 10px;
-            padding: 0 20px;
-            background: #2563eb;
-            color: white;
-            cursor: pointer;
-            font-weight: bold;
-        }
+    .input-area button {
+        border: none;
+        border-radius: 10px;
+        padding: 0 20px;
+        background: #2563eb;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
 
-        .input-area button:hover {
-            background: #1d4ed8;
-        }
+    .input-area button:hover {
+        background: #1d4ed8;
+    }
 
-        .input-area button:disabled {
-            background: #4b5563;
-            cursor: not-allowed;
-        }
+    .input-area button:disabled {
+        background: #4b5563;
+        cursor: not-allowed;
+    }
 
-        .typing {
-            color: #9ca3af;
-            font-size: 13px;
-            padding: 0 20px 10px;
-        }
-    </style>
+    .typing {
+        color: #9ca3af;
+        font-size: 13px;
+        padding: 0 20px 10px;
+    }
+
+    .lead-box {
+        padding: 20px;
+        border-top: 1px solid #263244;
+        background: #0f172a;
+    }
+
+    .lead-box h2 {
+        margin: 0 0 6px;
+        font-size: 18px;
+    }
+
+    .lead-box p {
+        margin: 0 0 15px;
+        color: #9ca3af;
+        font-size: 13px;
+    }
+
+    .lead-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .lead-form input,
+    .lead-form textarea {
+        width: 100%;
+        border: 1px solid #374151;
+        border-radius: 10px;
+        padding: 12px;
+        background: #111827;
+        color: white;
+        outline: none;
+        font-family: Arial, sans-serif;
+    }
+
+    .lead-form input:focus,
+    .lead-form textarea:focus {
+        border-color: #2563eb;
+    }
+
+    .lead-form textarea {
+        min-height: 80px;
+        resize: vertical;
+    }
+
+    .lead-form button {
+        border: none;
+        border-radius: 10px;
+        padding: 13px;
+        background: #16a34a;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .lead-form button:hover {
+        background: #15803d;
+    }
+
+    .lead-form button:disabled {
+        background: #4b5563;
+        cursor: not-allowed;
+    }
+
+    .lead-result {
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    .success {
+        color: #4ade80;
+    }
+
+    .error {
+        color: #f87171;
+    }
+</style>
+```
+
 </head>
 
 <body>
 
 <div class="chat-container">
 
-    <div class="header">
-        <h1>Vegavest Capital</h1>
-        <p>SmartLead AI Asistanı</p>
-    </div>
+```
+<div class="header">
+    <h1>Vegavest Capital</h1>
+    <p>SmartLead AI Asistanı</p>
+</div>
 
-    <div id="messages" class="messages">
-        <div class="message assistant">
-            Merhaba! Ben Vegavest Capital'ın akıllı asistanıyım. Size nasıl yardımcı olabilirim?
-        </div>
+<div id="messages" class="messages">
+    <div class="message assistant">
+        Merhaba! Ben Vegavest Capital'ın akıllı asistanıyım. Size nasıl yardımcı olabilirim?
     </div>
+</div>
 
-    <div id="typing" class="typing" style="display: none;">
-        Asistan yazıyor...
-    </div>
+<div id="typing" class="typing" style="display: none;">
+    Asistan yazıyor...
+</div>
 
-    <div class="input-area">
+<div class="input-area">
+    <input
+        id="messageInput"
+        type="text"
+        placeholder="Mesajınızı yazın..."
+        autocomplete="off"
+    >
+
+    <button id="sendButton">
+        Gönder
+    </button>
+</div>
+
+<div class="lead-box">
+    <h2>Size ulaşalım</h2>
+    <p>Bilgilerinizi bırakın, ekibimiz sizinle iletişime geçsin.</p>
+
+    <form id="leadForm" class="lead-form">
+
         <input
-            id="messageInput"
+            id="leadName"
             type="text"
-            placeholder="Mesajınızı yazın..."
-            autocomplete="off"
+            placeholder="Ad Soyad"
+            required
         >
 
-        <button id="sendButton">
-            Gönder
+        <input
+            id="leadPhone"
+            type="tel"
+            placeholder="Telefon"
+            required
+        >
+
+        <textarea
+            id="leadMessage"
+            placeholder="Mesajınız"
+        ></textarea>
+
+        <button id="leadButton" type="submit">
+            Bilgilerimi Gönder
         </button>
-    </div>
+
+    </form>
+
+    <div id="leadResult" class="lead-result"></div>
+</div>
+```
 
 </div>
 
@@ -171,10 +288,18 @@
     const sendButton = document.getElementById("sendButton");
     const typing = document.getElementById("typing");
 
+    const leadForm = document.getElementById("leadForm");
+    const leadName = document.getElementById("leadName");
+    const leadPhone = document.getElementById("leadPhone");
+    const leadMessage = document.getElementById("leadMessage");
+    const leadButton = document.getElementById("leadButton");
+    const leadResult = document.getElementById("leadResult");
+
     const gecmis = [];
 
     function mesajEkle(mesaj, tip) {
         const div = document.createElement("div");
+
         div.className = `message ${tip}`;
         div.textContent = mesaj;
 
@@ -221,6 +346,7 @@
                     role: "assistant",
                     content: data.yanit
                 });
+
             } else {
                 mesajEkle(
                     data.hata || "Bir hata oluştu.",
@@ -246,6 +372,64 @@
         if (event.key === "Enter") {
             mesajGonder();
         }
+    });
+
+    leadForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const isim = leadName.value.trim();
+        const telefon = leadPhone.value.trim();
+        const mesaj = leadMessage.value.trim();
+
+        if (!isim || !telefon) {
+            leadResult.textContent = "Ad Soyad ve telefon alanları zorunludur.";
+            leadResult.className = "lead-result error";
+            return;
+        }
+
+        leadButton.disabled = true;
+        leadButton.textContent = "Gönderiliyor...";
+        leadResult.textContent = "";
+
+        try {
+            const response = await fetch("/api/leads", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    isim: isim,
+                    telefon: telefon,
+                    mesaj: mesaj
+                })
+            });
+
+            const data = await response.json();
+
+            if (data.basari) {
+                leadResult.textContent =
+                    "Bilgileriniz başarıyla alındı. En kısa sürede sizinle iletişime geçeceğiz.";
+
+                leadResult.className = "lead-result success";
+
+                leadForm.reset();
+
+            } else {
+                leadResult.textContent =
+                    data.hata || "Bilgiler gönderilirken bir hata oluştu.";
+
+                leadResult.className = "lead-result error";
+            }
+
+        } catch (error) {
+            leadResult.textContent =
+                "Sunucuya bağlanırken bir hata oluştu.";
+
+            leadResult.className = "lead-result error";
+        }
+
+        leadButton.disabled = false;
+        leadButton.textContent = "Bilgilerimi Gönder";
     });
 </script>
 
