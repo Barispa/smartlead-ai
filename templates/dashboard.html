@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vegavest Capital | Lead Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #ffffff;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #9ca3af;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #263244;
+        }
+
+        th {
+            background: #151f32;
+            color: #93c5fd;
+        }
+
+        td {
+            color: #e5e7eb;
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .refresh-button {
+            margin-bottom: 15px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .refresh-button:hover {
+            background: #1d4ed8;
+        }
+
+        .error {
+            color: #fca5a5;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Vegavest Capital</h1>
+        <p>SmartLead AI — Lead Yönetim Paneli</p>
+    </div>
+
+    <button class="refresh-button" onclick="leadleriGetir()">
+        Yenile
+    </button>
+
+    <div class="card">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>İsim</th>
+                        <th>Telefon</th>
+                        <th>Mesaj</th>
+                        <th>Tarih</th>
+                    </tr>
+                </thead>
+
+                <tbody id="leadler">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Lead'ler yükleniyor...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    async function leadleriGetir() {
+        const tbody = document.getElementById("leadler");
+
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="empty">
+                    Lead'ler yükleniyor...
+                </td>
+            </tr>
+        `;
+
+        try {
+            const response = await fetch("/api/leads");
+            const data = await response.json();
+
+            if (!data.basari) {
+                throw new Error(data.hata || "Lead'ler alınamadı.");
+            }
+
+            if (data.leadler.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="empty">
+                            Henüz kayıtlı lead bulunmuyor.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            tbody.innerHTML = "";
+
+            data.leadler.forEach(function(lead) {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${lead.id}</td>
+                    <td>${lead.isim}</td>
+                    <td>${lead.telefon}</td>
+                    <td>${lead.mesaj || ""}</td>
+                    <td>${lead.tarih || ""}</td>
+                `;
+
+                tbody.appendChild(row);
+            });
+
+        } catch (error) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="error">
+                        Lead'ler yüklenirken bir hata oluştu.
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    leadleriGetir();
+</script>
+
+</body>
+</html>
