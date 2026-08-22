@@ -45,10 +45,12 @@ class AIService:
             return data["choices"][0]["message"]["content"]
 
         except Exception as e:
-    print(f"GROQ HATASI: {e}")
-    raise AIServiceError(
-        f"Yapay zekâ servisine bağlanırken hata oluştu: {e}"
-    ) from e
+            print(f"GROQ HATASI: {e}")
+            raise AIServiceError(
+                f"Yapay zekâ servisine bağlanırken hata oluştu: {e}"
+            ) from e
+
+
 
 
     def yanit_uret(self, mesaj, gecmis):
