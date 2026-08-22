@@ -11,7 +11,7 @@ class AIServiceError(Exception):
 class AIService:
     def __init__(self):
         self.api_key = Config.GROQ_API_KEY
-        self.model = "llama-3.1-8b-instant"
+        self.model = "openai/gpt-oss-120b"
         self.url = "https://api.groq.com/openai/v1/chat/completions"
 
     def _sistem_talimati(self):
@@ -44,10 +44,12 @@ class AIService:
             data = response.json()
             return data["choices"][0]["message"]["content"]
 
-        except (requests.RequestException, KeyError, IndexError) as e:
-            raise AIServiceError(
-                f"Yapay zekâ servisine bağlanırken hata oluştu: {e}"
-            ) from e
+        except Exception as e:
+    print(f"GROQ HATASI: {e}")
+    raise AIServiceError(
+        f"Yapay zekâ servisine bağlanırken hata oluştu: {e}"
+    ) from e
+
 
     def yanit_uret(self, mesaj, gecmis):
         messages = [
